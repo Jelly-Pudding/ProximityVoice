@@ -70,7 +70,7 @@ public class ChannelHandler implements PluginMessageListener {
         int mtuSize   = plugin.getConfig().getInt("mtu-size", 1024);
 
         PacketBuffer buf = new PacketBuffer();
-        buf.writeBytes(secret.getBytes()); // 16 raw bytes, no length prefix
+        buf.writeBytes(secret.getBytes()); // 16 raw bytes with no length prefix
         buf.writeInt(udpPort);
         buf.writeUUID(player.getUniqueId());
         buf.writeByte(CODEC_VOIP);
